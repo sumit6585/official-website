@@ -39,14 +39,13 @@ node -e "require('http').createServer((q,s)=>require('fs').readFile(q.url==='/'?
 
 ## Customise (5-minute edits)
 
-1. **Photo** — in `index.html`, replace the `.avatar` div in the profile card with:
-   ```html
-   <img class="profile-photo" src="images/dr-sumit-hirve.jpg" alt="Dr. Sumit Hirve">
-   ```
-   and drop the image into an `images/` folder next to `index.html`.
-2. **Official email** — set `CONTACT_EMAIL` at the top of `js/main.js`
-   (e.g. `sumit.hirve@mituniversity.edu.in`) so the contact form pre-addresses mail correctly,
-   and replace the “Add your official email address here” text in the Contact section.
+1. **Photo (already added)** — `images/dr-sumit-hirve.png` (circular crop) is shown large in the
+   profile card and small in the footer via `<img class="profile-photo" src="images/dr-sumit-hirve.png" …>`.
+   To swap it, overwrite that PNG file with a new square/circular image of the same name.
+2. **Contact details (already added)** — email `sumit.hirve@gmail.com`, phone `+91 90110 44600`,
+   LinkedIn `linkedin.com/in/sumithirve2026` and GitHub `github.com/sumit6585` appear in the
+   profile card, About, Contact section and footer. The contact form is pre-addressed via
+   `CONTACT_EMAIL` in `js/main.js`.
 3. **Office** — replace “(Add office / room number here)” in the Contact section of `index.html`.
 4. **CSE Core Leadership cards** — replace the placeholder initiatives/subjects in the
    “CSE Core — Head's Office” section with your current core subjects, labs and programmes.
@@ -55,7 +54,12 @@ node -e "require('http').createServer((q,s)=>require('fs').readFile(q.url==='/'?
 
 ## Deploy (free options)
 
-- **GitHub Pages:** push this folder to a repo → Settings → Pages → deploy from `main` branch.
+- **GitHub Pages (repo: `sumit6585/official-website`):** push this folder keeping the
+  `css/` and `js/` sub-folders intact → repo **Settings → Pages → Deploy from branch**
+  (`main`, `/ (root)`) → live at <https://sumit6585.github.io/official-website/>.
+  ⚠️ If you upload files flat into the repo root via the GitHub web UI instead, first change
+  the three references in `index.html`: `css/styles.css` → `styles.css`,
+  `js/publications-data.js` → `publications-data.js`, `js/main.js` → `main.js`.
 - **Netlify / Vercel:** drag-and-drop this folder onto their dashboard; no build command needed.
 - **MIT ADT server:** copy the folder contents to any static web root.
 

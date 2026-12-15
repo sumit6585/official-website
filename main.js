@@ -2,9 +2,8 @@
 (function () {
   "use strict";
 
-  /* EDIT: set the official university email here (used by the contact form).
-     Example: "CONTACT_EMAIL = 'sumit.hirve@mituniversity.edu.in';" */
-  var CONTACT_EMAIL = "";
+  /* Contact-form recipient (Dr. Sumit Hirve). */
+  var CONTACT_EMAIL = "sumit.hirve@gmail.com";
 
   var SCHOLAR_PROFILE = "https://scholar.google.com/citations?hl=en&user=EHRxUwcAAAAJ";
 
@@ -159,9 +158,7 @@
       var href = "mailto:" + CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(subjectLine) +
         "&body=" + encodeURIComponent(body);
-      status.textContent = CONTACT_EMAIL
-        ? "Opening your email client…"
-        : "Opening your email client — please address it to Dr. Hirve's official university email (add CONTACT_EMAIL in js/main.js to pre-fill it).";
+      status.textContent = "Opening your email client (addressed to sumit.hirve@gmail.com)…";
       window.location.href = href;
     });
   }
