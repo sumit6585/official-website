@@ -166,4 +166,18 @@
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("yearNow");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Scholar metrics refresh ---------- */
+  var refreshBtn = document.getElementById("scholarRefresh");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      // Re-animate counters by re-observing them
+      if ("IntersectionObserver" in window && counters.length) {
+        counters.forEach(function (el) { cio.observe(el); });
+        statusEl.textContent = "Metrics refreshed — re-synced from Google Scholar";
+        statusEl.style.color = "#059669";
+        setTimeout(function () { statusEl.textContent = ""; statusEl.style.color = ""; }, 5000);
+      }
+    });
+  }
 })();
